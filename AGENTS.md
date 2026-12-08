@@ -15,6 +15,12 @@ Dotfiles managed via GNU stow. Directory trees mirror `$HOME` (e.g. `vim/.config
 - `bluetooth/` is stowed with `--no-folding`, so `~/.config/systemd/user/` and `~/.config/wireplumber/` stay real directories.
 - `bt-laptop-initiated-reconnect@<address>.service` reconnects a device from the laptop when the device starts the connection (MT7925 role switch stutter). `install.sh` enables it for the paired devices in `BT_RECONNECT_DEVICES`.
 
+## Notes sync
+
+- `notes-sync/` is stowed with `--no-folding`. `notes-sync.timer` runs `rclone copy ~/Notes gdrive:Notes` each hour; errors go to `~/rclone.log`.
+- A failed run starts `notes-sync-failed.service`, a critical desktop notification. A run without network is skipped, not failed.
+- `install.sh` enables the timer only when the rclone remote `gdrive` exists.
+
 ## OpenCode config
 
 - `opencode/.config/opencode/opencode.json` — model, provider, permissions, compaction

@@ -1,0 +1,6 @@
+[Unit]
+Description=Notification for a failed Notes sync
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -u critical -a rclone "Notes sync to Google Drive failed" "journalctl --user -u notes-sync -n 20 and ~/rclone.log"

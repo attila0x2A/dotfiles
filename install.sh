@@ -73,6 +73,7 @@ require_cmd gitleaks
 require_cmd podman podman slirp4netns fuse-overlayfs shadow acl pass gnupg
 require_cmd tree-sitter tree-sitter-cli
 require_cmd xclip
+require_cmd rclone
 
 require_aur_cmd caffeine caffeine-ng
 require_aur_cmd google-chrome-stable google-chrome
@@ -115,7 +116,7 @@ cd "$DOTFILES_DIR"
 stow -R vim shell opencode
 # --no-folding: systemd and WirePlumber write into these directories, so they
 # must be real directories and not symlinks into the checkout.
-stow -R --no-folding bluetooth
+stow -R --no-folding bluetooth notes-sync
 
 # ---------------------------------------------------------------------------
 # Bluetooth: reconnect devices from the laptop (MT7925 role switch stutter).
@@ -138,6 +139,21 @@ for addr in $BT_RECONNECT_DEVICES; do
     warn "Bluetooth device $addr is not paired; skipping $unit."
   fi
 done
+
+# ---------------------------------------------------------------------------
+# Notes sync: copy ~/Notes to Google Drive each hour, notify on a failure.
+# Needs the rclone remote "gdrive" (rclone config), which holds a token.
+# ---------------------------------------------------------------------------
+if rclone listremotes 2>/dev/null | grep -qx 'gdrive:'; then
+  if systemctl --user is-enabled --quiet notes-sync.timer; then
+    log "notes-sync.timer already enabled, skipping."
+  else
+    log "Enabling notes-sync.timer..."
+    systemctl --user enable --now notes-sync.timer
+  fi
+else
+  warn "No rclone remote 'gdrive'; run 'rclone config', then ./install.sh again to enable notes-sync.timer."
+fi
 
 # ---------------------------------------------------------------------------
 # Trigger Neovim's plugin install (vim.pack.add in lua/plugins.lua runs
