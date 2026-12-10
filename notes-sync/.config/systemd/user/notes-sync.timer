@@ -1,9 +1,0 @@
-[Unit]
-Description=Copy ~/Notes to Google Drive each hour
-
-[Timer]
-OnCalendar=hourly
-Persistent=true
-
-[Install]
-WantedBy=timers.target

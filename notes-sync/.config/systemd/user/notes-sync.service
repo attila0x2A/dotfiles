@@ -1,9 +1,0 @@
-[Unit]
-Description=Copy ~/Notes to Google Drive
-OnFailure=notes-sync-failed.service
-
-[Service]
-Type=oneshot
-# Without the network (for example just after a resume), skip the run instead of a failure notification.
-ExecCondition=/usr/bin/timeout 60 /usr/bin/bash -c 'until /usr/bin/getent hosts www.googleapis.com >/dev/null; do sleep 2; done'
-ExecStart=/usr/bin/rclone copy %h/Notes gdrive:Notes --log-file=%h/rclone.log
