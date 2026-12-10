@@ -65,6 +65,7 @@ require_aur_cmd() {
 # Core tools
 # ---------------------------------------------------------------------------
 require_cmd stow
+require_cmd zsh
 require_cmd tmux
 require_cmd nvim neovim
 require_cmd rg ripgrep
@@ -85,6 +86,10 @@ if [ -d "$HOME/.oh-my-zsh" ]; then
 else
   log "Installing oh-my-zsh..."
   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+  # The installer writes a template ~/.zshrc, which blocks the stow of shell/.zshrc.
+  if [ -f "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ]; then
+    mv "$HOME/.zshrc" "$HOME/.zshrc.oh-my-zsh-template"
+  fi
 fi
 
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
