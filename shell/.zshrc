@@ -60,12 +60,12 @@ zle -N start_work{,}
 bindkey -s '^s' 'start_work\n'
 
 # Tmux windows renaming
-function tmux_title() {
-  tmux rename-window "$(basename `pwd`)"
-}
-if [[ ! -z "$TMUX" ]]; then
-  precmd_functions+=(tmux_title)
-fi
+# function tmux_title() {
+#   tmux rename-window "$(basename `pwd`)"
+# }
+# if [[ ! -z "$TMUX" ]]; then
+#   precmd_functions+=(tmux_title)
+# fi
 
 alias htail='(sed -u 10q; tail -100)'
 alias ls='ls -F --color=always'
